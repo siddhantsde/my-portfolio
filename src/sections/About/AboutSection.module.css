@@ -1,0 +1,433 @@
+/* Player Profile (About Section) Styles Attached to Hero */
+
+.profileContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+/* Master Player Ledger Card (Seamlessly attached beneath Voxel Hero) */
+.ledgerCard {
+  background-color: var(--color-obsidian-surface);
+  border: 2px solid #283022;
+  border-top: none;
+  box-shadow: 4px 4px 0px #060706;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: relative;
+}
+
+/* 1. Header Area: Avatar + Character Information */
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+/* 76px Custom Pixel Avatar Frame */
+.avatarWrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatarBox {
+  width: 76px;
+  height: 76px;
+  background-color: #141812;
+  border: 2px solid #2B3524;
+  box-shadow: inset 2px 2px 0px #080B07, 3px 3px 0px #060706;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  outline: none;
+}
+
+.avatarBox:hover,
+.avatarBox:focus-visible {
+  border-color: var(--color-grass);
+  transform: translateY(-2px);
+  box-shadow: inset 2px 2px 0px #080B07, 4px 5px 0px #060706;
+}
+
+/* Idle Breathing Bob Animation */
+.avatarIdle {
+  animation: avatarFloat 3.8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes avatarFloat {
+  0% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(1.5px);
+  }
+}
+
+/* Corner Status Indicator */
+.statusDot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-grass);
+  box-shadow: 0 0 4px var(--color-grass-bright);
+}
+
+.avatarTapHint {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  color: var(--color-quartz-muted);
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Revealed Extra Detail Popover */
+.detailPopover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 280px;
+  background-color: #11140F;
+  border: 1px solid #323E2A;
+  border-left: 3px solid var(--color-grass);
+  box-shadow: 3px 3px 0px #050704;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 50;
+  animation: popoverFade 0.2s cubic-bezier(0.15, 0.9, 0.2, 1);
+}
+
+@keyframes popoverFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.popoverTitle {
+  font-family: var(--font-minecraft);
+  font-size: 11px;
+  color: var(--color-quartz);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.popoverCoords {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--color-grass);
+}
+
+.popoverBody {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--color-quartz-dim);
+  margin: 0;
+}
+
+/* Character Information Column */
+.identityCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.nameRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nameHeading {
+  font-family: var(--font-minecraft);
+  font-size: 28px;
+  font-weight: normal;
+  color: var(--color-quartz);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  margin: 0;
+  transition: color var(--transition-fast), text-shadow var(--transition-fast);
+}
+
+.nameHeading:hover {
+  color: var(--color-grass);
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.7);
+}
+
+.coordinatesBadge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-grass);
+  background-color: #10140E;
+  border: 1px solid #232C1C;
+  padding: 3px 8px;
+  letter-spacing: 0.04em;
+}
+
+/* Role & Current Status */
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.statusHighlight {
+  font-weight: 600;
+  color: var(--color-grass);
+}
+
+.bulletDot {
+  color: var(--color-stone-dark);
+}
+
+.directionText {
+  color: var(--color-quartz);
+  font-weight: 500;
+}
+
+.locationRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-quartz-dim);
+}
+
+.locationIcon {
+  color: var(--color-grass);
+  display: flex;
+  align-items: center;
+}
+
+.institutionTag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-quartz-muted);
+  letter-spacing: 0.02em;
+}
+
+/* 2. Minecraft Editorial Introduction Statement */
+.introStatementBox {
+  background-color: #121610;
+  border: 1px solid #283222;
+  border-left: 3px solid var(--color-grass);
+  box-shadow: inset 1px 1px 0px rgba(0, 0, 0, 0.6), 2px 2px 0px #060706;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.introLine {
+  font-family: var(--font-minecraft);
+  font-size: 17.5px;
+  line-height: 1.85;
+  color: var(--color-quartz);
+  letter-spacing: 0.03em;
+  margin: 0;
+  max-width: 800px;
+}
+
+.highlightGreen {
+  color: var(--color-grass);
+  font-weight: normal;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.5);
+}
+
+.highlightQuartz {
+  color: #FFFFFF;
+  font-weight: normal;
+}
+
+/* 3. Visual Representation of Interests (5 Original Miniature Voxel Scenes) */
+.interestsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.interestsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1E2519;
+  padding-bottom: 6px;
+}
+
+.interestsTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-quartz-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.interestsSub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--color-stone);
+}
+
+.interestsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.interestCard {
+  background-color: #121510;
+  border: 1px solid #232B1C;
+  box-shadow: inset 1px 1px 0px #080A06, 2px 2px 0px #060706;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+  outline: none;
+}
+
+.interestCard:hover,
+.interestCard:focus-visible {
+  background-color: #191E15;
+  border-color: var(--color-grass);
+  transform: translateY(-2px);
+  box-shadow: inset 1px 1px 0px #080A06, 3px 4px 0px #060706;
+}
+
+.interestIconBox {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background-color: #0C0E0A;
+  border: 1px solid #1E2518;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.interestMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.interestName {
+  font-family: var(--font-minecraft);
+  font-size: 13px;
+  color: var(--color-quartz);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.interestDomain {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--color-grass);
+  letter-spacing: 0.02em;
+}
+
+.interestDesc {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--color-quartz-muted);
+  margin: 0;
+}
+
+/* 4. Action Buttons */
+.actionsRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .interestsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .ledgerCard {
+    padding: 18px 16px;
+    gap: 18px;
+  }
+  .headerRow {
+    gap: 16px;
+  }
+  .nameHeading {
+    font-size: 24px;
+  }
+  .introStatementBox {
+    padding: 16px 18px;
+  }
+  .introLine {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .interestsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .detailPopover {
+    width: 250px;
+  }
+}
+
+@media (max-width: 420px) {
+  .interestsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatarIdle,
+  .detailPopover {
+    animation: none !important;
+  }
+}

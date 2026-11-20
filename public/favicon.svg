@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" fill="#111310" />
+  <!-- Dirt base -->
+  <rect x="4" y="14" width="24" height="14" fill="#8A7259" />
+  <rect x="8" y="18" width="4" height="4" fill="#5E4C38" />
+  <rect x="18" y="22" width="4" height="4" fill="#5E4C38" />
+  <rect x="14" y="16" width="3" height="3" fill="#5E4C38" />
+  <!-- Grass top layer -->
+  <rect x="4" y="8" width="24" height="8" fill="#78A94B" />
+  <!-- Grass drips / fringe -->
+  <rect x="6" y="16" width="3" height="3" fill="#78A94B" />
+  <rect x="13" y="16" width="4" height="4" fill="#78A94B" />
+  <rect x="21" y="16" width="3" height="3" fill="#78A94B" />
+  <!-- Highlight on grass edge -->
+  <rect x="4" y="8" width="24" height="2" fill="#8EC758" />
+  <!-- Border -->
+  <rect x="4" y="8" width="24" height="20" fill="none" stroke="#282D25" stroke-width="1.5" />
+</svg>

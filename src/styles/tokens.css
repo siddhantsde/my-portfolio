@@ -1,0 +1,60 @@
+:root {
+  /* Core Minecraft-Inspired Palette */
+  --color-obsidian: #111310;
+  --color-obsidian-surface: #171A14;
+  --color-obsidian-subtle: #1F241B;
+  --color-obsidian-dark: #0B0D0A;
+
+  --color-quartz: #E8E5D9;
+  --color-quartz-dim: #BAB8AC;
+  --color-quartz-muted: #7D7F77;
+
+  --color-grass: #78A94B;
+  --color-grass-bright: #93CE5E;
+  --color-grass-dark: #527A32;
+
+  --color-stone: #999B92;
+  --color-stone-dark: #585A54;
+  --color-stone-light: #C2C4BC;
+
+  --color-dirt: #8A7259;
+  --color-dirt-dark: #5E4C38;
+
+  --color-deep-forest: #273C27;
+
+  /* Architectural Borders & Edges */
+  --border-primary: 1px solid #262B21;
+  --border-subtle: 1px solid #1E231A;
+  --border-active: 1px solid #78A94B;
+
+  /* Brutalist Shadows */
+  --shadow-block: 3px 3px 0px #060706;
+  --shadow-block-sm: 2px 2px 0px #060706;
+
+  /* Deliberate Typography Hierarchy */
+  --font-minecraft: 'Minecraft', monospace, sans-serif;
+  --font-heading: 'Minecraft', monospace, sans-serif;
+  --font-display: 'Minecraft', monospace, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-title: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  --font-pixel: 'Minecraft', monospace;
+  --font-pixelify: 'Pixelify Sans', cursive, sans-serif;
+
+  /* Dimensions */
+  --container-max-width: 900px;
+  --nav-height: 56px;
+  --hero-height: 220px;
+  --hero-mobile-height: 140px;
+
+  /* Transitions */
+  --transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="night"] {
+  --color-obsidian: #0D0E0C;
+  --color-obsidian-surface: #131611;
+  --color-obsidian-subtle: #181C16;
+  --border-primary: 1px solid #1F241A;
+}

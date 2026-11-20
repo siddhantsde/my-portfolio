@@ -1,0 +1,71 @@
+.sectionShell {
+  padding-top: 52px;
+  padding-bottom: 52px;
+  border-bottom: 1px solid #1C2117;
+  position: relative;
+}
+
+.sectionShell:last-of-type {
+  border-bottom: none;
+}
+
+.headerArea {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.sectionIndex {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-grass);
+  letter-spacing: 0.04em;
+}
+
+.sectionTitle {
+  font-family: var(--font-minecraft);
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--color-quartz);
+  letter-spacing: 0.05em;
+  margin: 0;
+  line-height: 1.3;
+  transition: color var(--transition-fast), text-shadow var(--transition-fast);
+}
+
+.sectionTitle:hover {
+  color: var(--color-grass-bright);
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.6);
+}
+
+.subTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-quartz-muted);
+  letter-spacing: 0.04em;
+}
+
+.contentWrapper {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .sectionShell {
+    padding-top: 38px;
+    padding-bottom: 38px;
+  }
+
+  .sectionTitle {
+    font-size: 17px;
+  }
+}

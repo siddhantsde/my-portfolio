@@ -1,0 +1,113 @@
+/* Whole-Website Atmospheric Minecraft Environment Styles */
+
+.environmentWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* 1. Light-Colored Minecraft Voxel Grid Pattern (Subtle Quartz Voxel Blueprint) */
+.lightGridLayer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(232, 229, 217, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 229, 217, 0.045) 1px, transparent 1px);
+  animation: gridDrift 90s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes gridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 64px 64px;
+  }
+}
+
+/* 2. Ambient Fixed Canvas for Moving & Glowing Minecraft Spores and XP Motes */
+.ambientCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.95;
+}
+
+/* 3. Full-Page Drifting & Floating Minecraft Pixel Clouds */
+.cloudsLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Visible Horizontal Drift Animation */
+.cloudItem {
+  position: absolute;
+  pointer-events: none;
+  animation: driftCloud linear infinite;
+  will-change: transform;
+}
+
+@keyframes driftCloud {
+  0% {
+    transform: translateX(-480px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 480px));
+  }
+}
+
+/* Vertical Sinusoidal Floating Bob */
+.cloudFloater {
+  animation: cloudBob var(--bob-duration, 5.5s) ease-in-out infinite alternate;
+  animation-delay: var(--bob-delay, 0s);
+  will-change: transform;
+}
+
+@keyframes cloudBob {
+  0% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(8px);
+  }
+}
+
+/* Stepped Voxel Cloud Graphic Styling with Crisp Dropshadow */
+.cloudSvg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .lightGridLayer,
+  .cloudItem,
+  .cloudFloater {
+    animation: none !important;
+  }
+}

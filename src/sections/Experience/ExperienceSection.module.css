@@ -1,0 +1,247 @@
+/* Progression (Experience) Section Styles */
+
+.progressionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+/* Timeline Connection Spine */
+.timelineTrack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+}
+
+/* Brutalist Minecraft-Coded Experience Card */
+.experienceCard {
+  background-color: var(--color-obsidian-surface);
+  border: 2px solid #283222;
+  box-shadow: 4px 4px 0px #060706;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  overflow: hidden;
+}
+
+.experienceCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-grass);
+  box-shadow: 5px 6px 0px #060706;
+}
+
+.activeCard {
+  border-left: 4px solid var(--color-grass);
+}
+
+.goldCard {
+  border-left: 4px solid #E5B842;
+}
+
+/* Card Top Row: Advancement Icon + Titles + Badge */
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Minecraft Advancement Style Icon Frame */
+.advancementFrame {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background-color: #121510;
+  border: 2px solid #364230;
+  box-shadow: inset 2px 2px 0px #080B07, 2px 2px 0px #060706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.advancementFrameIron {
+  border-color: #5E6957;
+}
+
+.advancementFrameGold {
+  border-color: #9E7E14;
+  background-color: #1A170F;
+}
+
+/* Header Text Column */
+.headerTextCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.roleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.roleTitle {
+  font-family: var(--font-title);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-quartz);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.periodPill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-quartz-muted);
+  background-color: #11140E;
+  border: 1px solid #232C1C;
+  padding: 3px 8px;
+  letter-spacing: 0.03em;
+}
+
+.orgRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.orgName {
+  color: var(--color-grass);
+  font-weight: 600;
+}
+
+.orgNameGold {
+  color: #E5B842;
+  font-weight: 600;
+}
+
+/* Status Banner Badge */
+.statusBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.statusBadgeActive {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--color-grass-bright);
+  background-color: #182214;
+  border: 1px solid var(--color-grass);
+  padding: 3px 10px;
+  letter-spacing: 0.04em;
+}
+
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-grass);
+  box-shadow: 0 0 6px var(--color-grass-bright);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.75);
+  }
+}
+
+.statusBadgeGold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #F5DA52;
+  background-color: #211B0E;
+  border: 1px solid #735A12;
+  padding: 3px 10px;
+  letter-spacing: 0.04em;
+}
+
+/* Card Body Description */
+.cardBody {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-quartz-dim);
+  margin: 0;
+  border-left: 2px solid #283222;
+  padding-left: 12px;
+}
+
+/* Card Footer: Location & Meta */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #1E2519;
+  padding-top: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.locationMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-quartz-muted);
+}
+
+.locationIcon {
+  color: var(--color-grass);
+  display: flex;
+  align-items: center;
+}
+
+.advancementTag {
+  font-family: var(--font-minecraft);
+  font-size: 10px;
+  color: var(--color-stone);
+  letter-spacing: 0.05em;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .experienceCard {
+    padding: 18px 16px;
+  }
+  .roleTitle {
+    font-size: 16px;
+  }
+  .cardBody {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseDot {
+    animation: none !important;
+  }
+}

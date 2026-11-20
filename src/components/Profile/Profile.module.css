@@ -1,0 +1,186 @@
+.profileSection {
+  padding-top: 10px;
+  padding-bottom: 50px;
+  border-bottom: var(--border-primary);
+}
+
+.profileContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+/* Monogram Block Identity (70px x 70px) */
+.monogramBlock {
+  width: 70px;
+  height: 70px;
+  min-width: 70px;
+  background-color: var(--color-obsidian-surface);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-block);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px;
+  position: relative;
+  user-select: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.monogramBlock:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #060706;
+  border-color: var(--color-grass);
+}
+
+.monogramAccentBar {
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-grass);
+}
+
+.monogramLetters {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--color-quartz);
+  letter-spacing: -0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.monogramLetters span:last-child {
+  color: var(--color-grass);
+}
+
+.monogramFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 6px;
+  color: var(--color-stone);
+  letter-spacing: 0.05em;
+}
+
+/* Header Text Area */
+.identityMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.nameHeading {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-quartz);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.roleTitle {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-grass);
+  letter-spacing: -0.01em;
+}
+
+.bulletDivider {
+  color: var(--color-stone-dark);
+  font-size: 14px;
+}
+
+.locationMeta {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-quartz-dim);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.educationTag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-quartz-muted);
+}
+
+/* Introduction Copy */
+.introBox {
+  max-width: 680px;
+}
+
+.introCopy {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-quartz);
+  line-height: 1.6;
+}
+
+/* Buttons Group */
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .headerRow {
+    gap: 16px;
+  }
+
+  .monogramBlock {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+  }
+
+  .monogramLetters {
+    font-size: 22px;
+  }
+
+  .nameHeading {
+    font-size: 28px;
+  }
+
+  .roleTitle {
+    font-size: 14px;
+  }
+
+  .introCopy {
+    font-size: 15px;
+  }
+
+  .actionsRow {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .actionsRow :global(.block-btn) {
+    flex: 1;
+    min-width: 140px;
+  }
+}

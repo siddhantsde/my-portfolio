@@ -1,0 +1,77 @@
+.heroWrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 18px;
+  margin-bottom: 0;
+  user-select: none;
+}
+
+.canvasContainer {
+  position: relative;
+  width: 100%;
+  height: var(--hero-height);
+  background-color: #121820;
+  border: 2px solid #283022;
+  border-bottom: 1px solid #1E2519;
+  box-shadow: 4px 0px 0px #060706;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Integrated, elegant celestial day/night switch */
+.celestialSwitch {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 10;
+  background-color: rgba(17, 19, 16, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(232, 229, 217, 0.18);
+  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-quartz);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 2px 2px 0px #060706;
+}
+
+.celestialSwitch:hover {
+  border-color: var(--color-grass);
+  color: var(--color-grass);
+  background-color: rgba(23, 26, 20, 0.9);
+  transform: translateY(-1px);
+}
+
+.celestialIcon {
+  font-size: 12px;
+}
+
+.celestialLabel {
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 640px) {
+  .canvasContainer {
+    height: var(--hero-mobile-height);
+  }
+
+  .celestialSwitch {
+    top: 8px;
+    right: 8px;
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}

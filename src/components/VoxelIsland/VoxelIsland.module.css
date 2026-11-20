@@ -1,0 +1,36 @@
+/* VoxelIsland Styles */
+
+.islandContainer {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+}
+
+.islandFloater {
+  animation: islandFloat var(--island-duration, 7.5s) ease-in-out infinite alternate;
+  animation-delay: var(--island-delay, 0s);
+  will-change: transform;
+}
+
+@keyframes islandFloat {
+  0% {
+    transform: translateY(-8px) rotate(-0.5deg);
+  }
+  100% {
+    transform: translateY(8px) rotate(0.8deg);
+  }
+}
+
+.islandSvg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(4px 10px 14px rgba(0, 0, 0, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .islandFloater {
+    animation: none !important;
+  }
+}

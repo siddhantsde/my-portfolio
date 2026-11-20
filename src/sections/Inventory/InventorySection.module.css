@@ -1,0 +1,410 @@
+/* Authentic Minecraft Inventory Interface Styles */
+
+.inventoryContainer {
+  background-color: var(--color-obsidian-surface);
+  border: 2px solid #283022;
+  box-shadow: 4px 4px 0px #060706;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  user-select: none;
+}
+
+/* Top Inventory Titlebar */
+.inventoryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #1E2419;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inventoryTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inventoryChestIcon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inventoryTitle {
+  font-family: var(--font-minecraft);
+  font-size: 16px;
+  color: var(--color-quartz);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.inventoryCapacity {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-grass);
+  background-color: #11140F;
+  border: 1px solid #232B1D;
+  padding: 4px 10px;
+  letter-spacing: 0.04em;
+}
+
+/* Main Split View: Left Grid vs Right Inspection Panel */
+.inventoryBody {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Left Column: Storage Chest + Hotbar */
+.slotsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.groupLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-quartz-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.groupLabel span {
+  color: var(--color-stone);
+  font-size: 9.5px;
+}
+
+/* Storage Chest Grid (15 slots) */
+.chestGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 6px;
+  background-color: #10130E;
+  border: 2px solid #1F261A;
+  padding: 10px;
+  box-shadow: inset 2px 2px 0px #070906;
+}
+
+/* Hotbar Grid (9 slots) */
+.hotbarGrid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+  background-color: #0E110C;
+  border: 2px solid #2B3423;
+  padding: 10px;
+  box-shadow: inset 2px 2px 0px #070906;
+}
+
+/* Individual Minecraft Inventory Slot */
+.slot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 52px;
+  background-color: #161A13;
+  border: 2px solid #22281D;
+  box-shadow: inset 2px 2px 0px #080A06, inset -2px -2px 0px #2A3324;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  outline: none;
+}
+
+.slot:hover,
+.slot:focus-visible {
+  background-color: #242D1E;
+  border-color: #4C613A;
+}
+
+.slotActive {
+  background-color: #1F2819 !important;
+  border-color: var(--color-grass) !important;
+  box-shadow: inset 0 0 8px rgba(120, 169, 75, 0.45), 0 0 10px rgba(120, 169, 75, 0.35) !important;
+}
+
+.slotCoreBadge {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--color-grass);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.slotStackCount {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-family: var(--font-minecraft);
+  font-size: 10px;
+  color: var(--color-quartz);
+  text-shadow: 1px 1px 0px #000;
+  pointer-events: none;
+}
+
+/* Minecraft Floating Tooltip on Hover */
+.slotTooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #110E18;
+  border: 2px solid #341F5E;
+  box-shadow: 2px 2px 0px #08050D;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.slot:hover .slotTooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tooltipTitle {
+  font-family: var(--font-minecraft);
+  font-size: 12px;
+  color: #FFF;
+}
+
+.tooltipStatus {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-grass);
+}
+
+.tooltipCategory {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--color-quartz-muted);
+}
+
+/* Right Column: Dedicated Item Inspection Area */
+.inspectionPanel {
+  background-color: #121510;
+  border: 2px solid #2B3423;
+  box-shadow: inset 2px 2px 0px #080B07, 3px 3px 0px #060706;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 76px;
+}
+
+.inspectionHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.itemPreviewBox {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  background-color: #171C14;
+  border: 2px solid #333F2B;
+  box-shadow: inset 2px 2px 0px #080A06;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.inspectionMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.itemName {
+  font-family: var(--font-minecraft);
+  font-size: 19px;
+  color: var(--color-quartz);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.itemDomain {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-quartz-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.proficiencyBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badgeAdvanced {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #0A1108;
+  background-color: var(--color-grass);
+  padding: 3px 8px;
+  letter-spacing: 0.04em;
+}
+
+.badgeIntermediate {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-quartz);
+  background-color: #2D4123;
+  border: 1px solid var(--color-grass);
+  padding: 2px 8px;
+  letter-spacing: 0.04em;
+}
+
+.badgeTraining {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-quartz-dim);
+  background-color: #1B2117;
+  border: 1px solid #323E2A;
+  padding: 2px 8px;
+  letter-spacing: 0.03em;
+}
+
+.itemLoreBox {
+  background-color: #0B0E0A;
+  border-left: 2px solid var(--color-grass);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.itemLoreTitle {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--color-stone);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.itemDesc {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-quartz-dim);
+  margin: 0;
+}
+
+.curriculumContextNote {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-quartz-muted);
+  line-height: 1.5;
+  border-top: 1px solid #1E2519;
+  padding-top: 8px;
+}
+
+.inspectionActions {
+  display: flex;
+  gap: 10px;
+}
+
+.mineButton {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 7px 12px;
+  background-color: #1A2116;
+  color: var(--color-quartz);
+  border: 1px solid #38462F;
+  box-shadow: 2px 2px 0px #060706;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.mineButton:hover {
+  background-color: #273420;
+  border-color: var(--color-grass);
+  color: var(--color-grass-bright);
+}
+
+.closeButton {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 7px 12px;
+  background-color: #1F1918;
+  color: #E88C8C;
+  border: 1px solid #4D2E2B;
+  cursor: pointer;
+}
+
+/* Responsive Behavior */
+@media (max-width: 900px) {
+  .inventoryBody {
+    grid-template-columns: 1fr;
+  }
+  .inspectionPanel {
+    position: static;
+  }
+  .hotbarGrid {
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .inventoryContainer {
+    padding: 16px;
+  }
+  .chestGrid {
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 4px;
+    padding: 6px;
+  }
+  .hotbarGrid {
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 4px;
+    padding: 6px;
+  }
+  .slot {
+    min-height: 42px;
+  }
+  .slotTooltip {
+    display: none; /* Tooltip disabled on mobile; tap updates inspection panel */
+  }
+}
