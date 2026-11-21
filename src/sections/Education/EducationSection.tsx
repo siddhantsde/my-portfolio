@@ -110,7 +110,7 @@ export const EducationSection: React.FC = () => {
               </text>
             </g>
 
-            {/* Milestone 2: Class 12 (Valley dip, 67%) */}
+            {/* Milestone 2: Class 12 (Valley dip, 67%)
             <g
               className={styles.milestoneInteractive}
               onClick={() => handleMarkerClick(academicMilestones[1])}
@@ -137,7 +137,7 @@ export const EducationSection: React.FC = () => {
               <text x="0" y="38" textAnchor="middle" fill="#BAB8AC" fontFamily="var(--font-body)" fontStyle="italic" fontSize="9">
                 &ldquo;Unexpected plot twist.&rdquo;
               </text>
-            </g>
+            </g> */}
 
             {/* Milestone 3: B.Tech Engineering (Rising Plateau, 7.7 CGPA) */}
             <g
