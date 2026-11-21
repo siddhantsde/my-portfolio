@@ -448,6 +448,117 @@ class SoundEngine {
       // silent fail
     }
   }
+
+  /**
+   * Minecraft Runner: Jump beep/spring
+   */
+  public playRunnerJump() {
+    if (!this.isEnabled) return;
+    this.initContext();
+    if (!this.ctx) return;
+
+    try {
+      const t = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(320, t);
+      osc.frequency.exponentialRampToValueAtTime(680, t + 0.06);
+
+      gain.gain.setValueAtTime(0.04, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.07);
+    } catch {
+      // silent fail
+    }
+  }
+
+  /**
+   * Minecraft Runner: Damage / obstacle collision hit
+   */
+  public playRunnerHit() {
+    if (!this.isEnabled) return;
+    this.initContext();
+    if (!this.ctx) return;
+
+    try {
+      const t = this.ctx.currentTime;
+
+      // Low frequency crunch
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(120, t);
+      osc.frequency.exponentialRampToValueAtTime(35, t + 0.16);
+      gain.gain.setValueAtTime(0.12, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.16);
+    } catch {
+      // silent fail
+    }
+  }
+
+  /**
+   * Minecraft Runner: 100-point achievement milestone double chime
+   */
+  public playRunnerMilestone() {
+    if (!this.isEnabled) return;
+    this.initContext();
+    if (!this.ctx) return;
+
+    try {
+      const t = this.ctx.currentTime;
+      [659.25, 880].forEach((freq, idx) => {
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(freq, t + idx * 0.08);
+        gain.gain.setValueAtTime(0.05, t + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + idx * 0.08 + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t + idx * 0.08);
+        osc.stop(t + idx * 0.08 + 0.13);
+      });
+    } catch {
+      // silent fail
+    }
+  }
+
+  /**
+   * Minecraft Runner: Duck whoosh tap
+   */
+  public playRunnerDuck() {
+    if (!this.isEnabled) return;
+    this.initContext();
+    if (!this.ctx) return;
+
+    try {
+      const t = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, t);
+      osc.frequency.exponentialRampToValueAtTime(110, t + 0.03);
+      gain.gain.setValueAtTime(0.03, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.03);
+    } catch {
+      // silent fail
+    }
+  }
 }
 
 export const soundEngine = new SoundEngine();

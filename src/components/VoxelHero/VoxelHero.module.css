@@ -9,13 +9,14 @@
 .canvasContainer {
   position: relative;
   width: 100%;
-  height: var(--hero-height);
+  height: 240px;
   background-color: #121820;
   border: 2px solid #283022;
   border-bottom: 1px solid #1E2519;
   box-shadow: 4px 0px 0px #060706;
   overflow: hidden;
   cursor: pointer;
+  outline: none;
 }
 
 .canvas {
@@ -24,34 +25,172 @@
   display: block;
 }
 
-/* Integrated, elegant celestial day/night switch */
-.celestialSwitch {
+/* ==========================================================================
+   UNIFIED TACTICAL OVERLAYS (Identical framing in both Ambient & Game)
+   ========================================================================== */
+
+.heroOverlay {
   position: absolute;
-  top: 12px;
-  right: 14px;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
   z-index: 10;
-  background-color: rgba(17, 19, 16, 0.78);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(232, 229, 217, 0.18);
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  pointer-events: auto;
+}
+
+/* Ambient Biome Badge */
+.biomeTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-quartz-muted);
+  background-color: rgba(14, 17, 13, 0.85);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid #263320;
   padding: 5px 10px;
+  box-shadow: 2px 2px 0px #060706;
+}
+
+.biomeDot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-grass);
+  box-shadow: 0 0 6px var(--color-grass);
+  animation: biomeBlink 2.4s infinite ease-in-out;
+}
+
+@keyframes biomeBlink {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* Live Run Top Left Cluster */
+.gameTopLeftCluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: clusterFadeIn 0.2s ease-out;
+}
+
+@keyframes clusterFadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.liveBiomeTag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-grass-bright);
+  background-color: rgba(14, 17, 13, 0.9);
+  backdrop-filter: blur(4px);
+  border: 1px solid var(--color-grass);
+  padding: 5px 9px;
+  box-shadow: 2px 2px 0px #060706;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  background-color: #FF5252;
+  box-shadow: 0 0 6px #FF5252;
+  animation: liveBlink 1s infinite alternate;
+}
+
+@keyframes liveBlink {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* Minecraft Brutalist Score Badge */
+.gameBrutalistHud {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0E120A;
+  border: 1px solid #36492C;
+  border-left: 2px solid var(--color-grass);
+  box-shadow: 2px 2px 0px #060706;
+  padding: 5px 12px;
+}
+
+.hudBlock {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.hudLabel {
+  font-family: var(--font-minecraft);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--color-quartz-muted);
+}
+
+.hudScoreVal {
+  font-family: var(--font-minecraft);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  color: var(--color-grass-bright);
+}
+
+.hudHiVal {
+  font-family: var(--font-minecraft);
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  color: #F5DA52;
+}
+
+.hudDivider {
+  color: #2F3E26;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* Celestial Day/Night Toggle (Exact same across modes) */
+.celestialSwitch {
+  background-color: rgba(17, 19, 16, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(232, 229, 217, 0.18);
+  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--color-quartz);
   cursor: pointer;
   transition: all var(--transition-fast);
   box-shadow: 2px 2px 0px #060706;
+  pointer-events: auto;
 }
 
 .celestialSwitch:hover {
   border-color: var(--color-grass);
   color: var(--color-grass);
-  background-color: rgba(23, 26, 20, 0.9);
+  background-color: rgba(23, 26, 20, 0.95);
   transform: translateY(-1px);
 }
 
@@ -63,15 +202,325 @@
   letter-spacing: 0.02em;
 }
 
+/* Bottom Row (Exact same framing across modes) */
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.coordsTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--color-quartz-muted);
+  background-color: rgba(14, 17, 13, 0.85);
+  backdrop-filter: blur(4px);
+  border: 1px solid #232C1D;
+  padding: 4px 8px;
+  box-shadow: 2px 2px 0px #060706;
+}
+
+.ambientHint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(232, 229, 217, 0.55);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   MODE ACTION BUTTONS (Exact same spot at bottom right)
+   ========================================================================== */
+
+/* MAKE IT LIVE BUTTON */
+.makeLiveBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-minecraft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #080D06;
+  background-color: var(--color-grass);
+  border: 2px solid var(--color-grass-bright);
+  box-shadow: 3px 3px 0px #060706;
+  padding: 6px 14px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all var(--transition-fast);
+  overflow: hidden;
+}
+
+.makeLiveBtn:hover {
+  background-color: var(--color-grass-bright);
+  color: #000000;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #060706;
+}
+
+.makeLiveBtn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #060706;
+}
+
+.makeLivePulse {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  animation: sweepGlint 3s infinite ease-in-out;
+}
+
+@keyframes sweepGlint {
+  0% { left: -100%; }
+  35% { left: 140%; }
+  100% { left: 140%; }
+}
+
+.makeLiveIcon {
+  font-size: 13px;
+}
+
+.makeLiveText {
+  white-space: nowrap;
+}
+
+/* EXIT GAME BUTTON (Exact same position, dimensions & brutalist language) */
+.exitGameBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-minecraft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #FFA4A4;
+  background-color: #241111;
+  border: 2px solid #E53935;
+  box-shadow: 3px 3px 0px #060706;
+  padding: 6px 14px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: all var(--transition-fast);
+}
+
+.exitGameBtn:hover {
+  background-color: #D32F2F;
+  color: #FFFFFF;
+  border-color: #FF6659;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #060706;
+}
+
+.exitGameBtn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #060706;
+}
+
+.exitIcon {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.exitText {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   GAME OVER OVERLAY
+   ========================================================================== */
+
+.gameOverOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(14, 10, 10, 0.85);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: auto;
+  z-index: 15;
+  animation: gameOverPop 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.15);
+}
+
+@keyframes gameOverPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gameOverTitle {
+  font-family: var(--font-minecraft);
+  font-size: 24px;
+  color: #FF5252;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-shadow: 3px 3px 0px #060706;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scoreRecapRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-quartz);
+  background-color: #121510;
+  border: 1px solid #283222;
+  box-shadow: 2px 2px 0px #060706;
+  padding: 6px 16px;
+}
+
+.recapScore {
+  color: var(--color-grass);
+  font-weight: 700;
+}
+
+.recapHi {
+  color: #F5DA52;
+  font-weight: 700;
+}
+
+.restartBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #0B0D0A;
+  background-color: var(--color-grass);
+  border: 1px solid var(--color-grass-bright);
+  box-shadow: 3px 3px 0px #060706;
+  padding: 8px 18px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-fast);
+}
+
+.restartBtn:hover {
+  background-color: var(--color-grass-bright);
+  transform: translateY(-2px);
+  box-shadow: 4px 5px 0px #060706;
+}
+
+.restartHint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-quartz-muted);
+}
+
+/* ==========================================================================
+   MOBILE CONTROLS (TOUCH DUCK & JUMP)
+   ========================================================================== */
+
+.mobileControlsBar {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  z-index: 12;
+}
+
+.touchDuckBtn,
+.touchJumpBtn {
+  font-family: var(--font-minecraft);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-quartz);
+  background-color: rgba(18, 22, 16, 0.88);
+  border: 2px solid #36492C;
+  box-shadow: 2px 2px 0px #060706;
+  padding: 8px 16px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touchDuckBtn:active,
+.touchJumpBtn:active {
+  background-color: var(--color-grass);
+  color: #0B0D0A;
+  transform: translateY(2px);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
 @media (max-width: 640px) {
   .canvasContainer {
-    height: var(--hero-mobile-height);
+    height: 200px;
   }
 
-  .celestialSwitch {
-    top: 8px;
-    right: 8px;
-    padding: 4px 8px;
+  .ambientHint {
+    display: none;
+  }
+
+  .biomeTag,
+  .liveBiomeTag {
+    font-size: 9.5px;
+    padding: 3px 8px;
+  }
+
+  .coordsTag {
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+
+  .makeLiveBtn,
+  .exitGameBtn {
     font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  .gameBrutalistHud {
+    padding: 3px 8px;
+    gap: 6px;
+  }
+
+  .hudScoreVal,
+  .hudHiVal {
+    font-size: 12px;
+  }
+
+  .gameOverTitle {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .makeLivePulse {
+    animation: none !important;
+  }
+  .gameOverOverlay {
+    animation: none !important;
   }
 }
